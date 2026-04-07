@@ -10,7 +10,7 @@ const axiosInstance = axios.create({
   },
 });
 
-// ─── REQUEST INTERCEPTOR ──────────────────────────────────────────
+// REQUEST INTERCEPTOR 
 // Before every request: reads JWT from localStorage and attaches it
 // to the Authorization header as "Bearer <token>"
 axiosInstance.interceptors.request.use(
@@ -24,7 +24,7 @@ axiosInstance.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// ─── RESPONSE INTERCEPTOR ─────────────────────────────────────────
+// RESPONSE INTERCEPTOR 
 // After every response:
 // If 401 Unauthorized → token expired or invalid → clear and redirect to login
 axiosInstance.interceptors.response.use(
@@ -39,13 +39,13 @@ axiosInstance.interceptors.response.use(
   }
 );
 
-// ─── AUTH API ─────────────────────────────────────────────────────
+//AUTH API 
 export const authAPI = {
   register: (data) => axiosInstance.post('/auth/register', data),
   login:    (data) => axiosInstance.post('/auth/login', data),
 };
 
-// ─── EXPENSE API ──────────────────────────────────────────────────
+//  EXPENSE API
 export const expenseAPI = {
   getAll:         ()           => axiosInstance.get('/expenses'),
   getById:        (id)         => axiosInstance.get(`/expenses/${id}`),
